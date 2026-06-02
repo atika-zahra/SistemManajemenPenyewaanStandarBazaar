@@ -17,7 +17,11 @@ while (true)
 
     foreach (Stand stand in stands)
     {
-        stand.DisplayInfo();
+        if (stand.IsAvailable == true)
+        {
+            stand.DisplayInfo();
+        }
+        
     }
 
     Console.WriteLine("\nPilih menu: ");
@@ -59,6 +63,8 @@ while (true)
             Console.WriteLine($"Stand {nama_stand} berhasil disewakan selama {hari} hari");
 
             Console.WriteLine();
+
+            
 
         }
     }
@@ -236,7 +242,7 @@ class StandPremium : Stand
     public double BiayaKeamanan
     {
         get { return _biayaKeamanan; }
-    }
+    } 
 
     public override double HitungTotal(int jumlahHari)
     {
